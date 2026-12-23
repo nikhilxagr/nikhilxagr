@@ -3,7 +3,7 @@
   <text x="20" y="28" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start">Contribution cadence</text>
   <text x="380" y="28" fill="#728094" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="500" text-anchor="end">Dec 2025 - Dec 2026</text>
   <rect x="20" y="42" width="112" height="52" rx="8" fill="#121821" stroke="#26303d" />
-  <text x="32" y="66" fill="#f0f6fc" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="17" font-weight="600" text-anchor="start">1,579</text>
+  <text x="32" y="66" fill="#f0f6fc" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="17" font-weight="600" text-anchor="start">1,581</text>
   <text x="32" y="83" fill="#728094" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">Contributions</text>
   <rect x="144" y="42" width="112" height="52" rx="8" fill="#121821" stroke="#26303d" />
   <text x="156" y="66" fill="#34d399" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="17" font-weight="600" text-anchor="start">365d</text>
