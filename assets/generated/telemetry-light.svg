@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="188" viewBox="0 0 400 188" fill="none" role="img" aria-label="GitHub contribution cadence">
+  <rect x="0.5" y="0.5" width="399" height="187" rx="12" fill="#ffffff" stroke="#dbe3ec" />
+  <text x="20" y="28" fill="#0f172a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start">Contribution cadence</text>
+  <text x="380" y="28" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="500" text-anchor="end">Dec 2025 - Dec 2026</text>
+  <rect x="20" y="42" width="112" height="52" rx="8" fill="#f8fafc" stroke="#dbe3ec" />
+  <text x="32" y="66" fill="#0f172a" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="17" font-weight="600" text-anchor="start">1,579</text>
+  <text x="32" y="83" fill="#64748b" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">Contributions</text>
+  <rect x="144" y="42" width="112" height="52" rx="8" fill="#f8fafc" stroke="#dbe3ec" />
+  <text x="156" y="66" fill="#047857" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="17" font-weight="600" text-anchor="start">365d</text>
+  <text x="156" y="83" fill="#64748b" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">Longest streak</text>
+  <rect x="268" y="42" width="112" height="52" rx="8" fill="#f8fafc" stroke="#dbe3ec" />
+  <text x="280" y="66" fill="#0f172a" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="17" font-weight="600" text-anchor="start">4.3 / d</text>
+  <text x="280" y="83" fill="#64748b" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="start">Peak 27</text>
+  <text x="20" y="114" fill="#64748b" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start">Monthly output</text>
+  <rect x="24" y="124" width="18" height="34" rx="3" fill="#059669" />
+  <text x="33" y="173" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle">J</text>
+  <rect x="54" y="145" width="18" height="13" rx="3" fill="#cbd5e1" />
+  <text x="63" y="173" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle">F</text>
+  <rect x="84" y="144" width="18" height="14" rx="3" fill="#cbd5e1" />
+  <text x="93" y="173" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle">M</text>
+  <rect x="114" y="142" width="18" height="16" rx="3" fill="#cbd5e1" />
+  <text x="123" y="173" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle">A</text>
+  <rect x="144" y="150" width="18" height="8" rx="3" fill="#cbd5e1" />
+  <text x="153" y="173" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle">M</text>
+  <rect x="174" y="144" width="18" height="14" rx="3" fill="#cbd5e1" />
+  <text x="183" y="173" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle">J</text>
+  <rect x="204" y="142" width="18" height="16" rx="3" fill="#cbd5e1" />
+  <text x="213" y="173" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle">J</text>
+  <rect x="234" y="139" width="18" height="19" rx="3" fill="#cbd5e1" />
+  <text x="243" y="173" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle">A</text>
+  <rect x="264" y="146" width="18" height="12" rx="3" fill="#cbd5e1" />
+  <text x="273" y="173" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle">S</text>
+  <rect x="294" y="136" width="18" height="22" rx="3" fill="#cbd5e1" />
+  <text x="303" y="173" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle">O</text>
+  <rect x="324" y="134" width="18" height="24" rx="3" fill="#cbd5e1" />
+  <text x="333" y="173" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle">N</text>
+  <rect x="354" y="141" width="18" height="17" rx="3" fill="#10b981" />
+  <text x="363" y="173" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="500" text-anchor="middle">D</text>
+</svg>
