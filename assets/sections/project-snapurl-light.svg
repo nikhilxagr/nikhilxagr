@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="168" viewBox="0 0 390 168" fill="none" role="img" aria-label="snapURL">
+  <text x="0" y="16" fill="#047857" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="start">04  ·  Links &amp; analytics</text>
+  <text x="0" y="42" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" text-anchor="start" letter-spacing="-0.02em">snapURL</text>
+  <text x="0" y="66" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">MERN URL shortener generating collision-safe NanoID</text>
+  <text x="0" y="85" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">slugs with fast redirects and a click analytics</text>
+  <text x="0" y="104" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">dashboard.</text>
+  <text x="0" y="131" fill="#6e7781" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="500" text-anchor="start">React · React Router · Node.js · Express · MongoDB</text>
+  <text x="0" y="154" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">Read the source</text>
+  <path d="M104 150h10m-3.5-3.5L114 150l-3.5 3.5" stroke="#059669" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

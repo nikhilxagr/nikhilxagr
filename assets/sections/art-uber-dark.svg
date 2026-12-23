@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="168" viewBox="0 0 390 168" fill="none" role="img" aria-label="Uber Clone visual">
+  <rect x="18" y="14" width="162" height="92" rx="8" fill="#161b22" stroke="#2a323d" />
+  <path d="M40 84 C70 84, 72 36, 156 36" stroke="#10b981" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+  <circle cx="40" cy="84" r="5" fill="#10b981" />
+  <circle cx="156" cy="36" r="5" fill="#f0f6fc" stroke="#10b981" stroke-width="2" />
+  <text x="40" y="68" fill="#6e7781" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="400" text-anchor="start">Pickup</text>
+  <text x="156" y="54" fill="#6e7781" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="400" text-anchor="end">Drop</text>
+  <rect x="196" y="14" width="164" height="40" rx="8" fill="#161b22" stroke="#2a323d" />
+  <text x="208" y="32" fill="#f0f6fc" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" text-anchor="start">POST /users/register</text>
+  <text x="208" y="46" fill="#6e7781" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="400" text-anchor="start">Rider &amp; driver schema</text>
+  <rect x="196" y="66" width="164" height="40" rx="8" fill="#161b22" stroke="#10b981" stroke-opacity="0.4" />
+  <text x="208" y="84" fill="#34d399" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" text-anchor="start">POST /users/login</text>
+  <text x="208" y="98" fill="#6e7781" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="400" text-anchor="start">bcrypt + JWT session</text>
+  <text x="18" y="154" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">View API routes</text>
+  <path d="M128 150h10m-3.5-3.5L138 150l-3.5 3.5" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

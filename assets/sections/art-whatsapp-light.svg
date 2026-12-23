@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="166" viewBox="0 0 390 166" fill="none" role="img" aria-label="WhatsApp Clone visual">
-  <circle cx="52" cy="56" r="24" stroke="#059669" stroke-width="2.2" stroke-dasharray="48 6 48 6" />
-  <circle cx="52" cy="56" r="17" fill="#f6f8fa" stroke="#d8dee4" />
-  <text x="52" y="60" fill="#047857" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle">24h</text>
-  <text x="52" y="102" fill="#6e7781" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">Status</text>
-  <rect x="114" y="18" width="164" height="28" rx="10" fill="#f6f8fa" stroke="#d8dee4" />
-  <rect x="128" y="29" width="94" height="6" rx="3" fill="#afb8c1" />
-  <rect x="168" y="56" width="186" height="28" rx="10" fill="#ecfdf5" stroke="#059669" stroke-opacity="0.45" />
-  <rect x="182" y="67" width="110" height="6" rx="3" fill="#059669" />
-  <path d="M326 71l3 3 6-6M332 71l3 3 6-6" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="114" y="96" width="64" height="22" rx="11" fill="#f6f8fa" stroke="#d8dee4" />
-  <circle cx="134" cy="107" r="2.8" fill="#6e7781" />
-  <circle cx="146" cy="107" r="2.8" fill="#6e7781" />
-  <circle cx="158" cy="107" r="2.8" fill="#059669" />
-  <text x="192" y="111" fill="#6e7781" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="start">Socket.IO live</text>
-  <text x="18" y="148" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">Open the live site</text>
-  <line x1="18" y1="155" x2="142" y2="155" stroke="#059669" stroke-width="1.6" />
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="168" viewBox="0 0 390 168" fill="none" role="img" aria-label="WhatsApp Clone visual">
+  <circle cx="52" cy="54" r="24" stroke="#059669" stroke-width="2.2" stroke-dasharray="48 6 48 6" />
+  <circle cx="52" cy="54" r="17" fill="#f6f8fa" stroke="#d8dee4" />
+  <text x="52" y="58" fill="#047857" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle">24h</text>
+  <text x="52" y="100" fill="#6e7781" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">Status</text>
+  <rect x="114" y="16" width="164" height="28" rx="10" fill="#f6f8fa" stroke="#d8dee4" />
+  <rect x="128" y="27" width="94" height="6" rx="3" fill="#afb8c1" />
+  <rect x="168" y="54" width="186" height="28" rx="10" fill="#ecfdf5" stroke="#059669" stroke-opacity="0.45" />
+  <rect x="182" y="65" width="110" height="6" rx="3" fill="#059669" />
+  <path d="M326 69l3 3 6-6M332 69l3 3 6-6" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="114" y="94" width="64" height="22" rx="11" fill="#f6f8fa" stroke="#d8dee4" />
+  <circle cx="134" cy="105" r="2.8" fill="#6e7781" />
+  <circle cx="146" cy="105" r="2.8" fill="#6e7781" />
+  <circle cx="158" cy="105" r="2.8" fill="#059669" />
+  <text x="192" y="109" fill="#6e7781" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="start">Socket.IO live</text>
+  <text x="18" y="154" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start">Open live site</text>
+  <path d="M121 150h10m-3.5-3.5L131 150l-3.5 3.5" stroke="#059669" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

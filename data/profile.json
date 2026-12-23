@@ -3,9 +3,9 @@
   "name": "Nikhil Agrahari",
   "role": "AI Full-Stack Developer & Security Researcher",
   "location": "Lucknow, India",
-  "tagline": "3rd-year BCA student at BBDU Lucknow building type-safe MERN, AI, and security-first web applications.",
+  "tagline": "3rd-year BCA student at BBDU Lucknow building type-safe MERN, real-time, and security-first web applications.",
   "education": "BCA (3rd Year) · BBDU Lucknow",
-  "availability": "Open for SWE / Full-Stack Internships",
+  "availability": "Open for SWE Internships",
   "dsaSummary": "150+ LeetCode · 400+ GeeksforGeeks",
   "securitySummary": "TryHackMe Top 1% · OWASP Top 10",
   "excludedReposFromLangs": [
@@ -31,39 +31,58 @@
   "projects": [
     {
       "id": "vistagram",
+      "index": "01",
+      "category": "Social & real-time",
       "name": "Vistagram",
-      "description": "Real-time social platform with Reels, iTunes-synced Stories, Socket.IO messaging, and a native Android APK.",
+      "description": "Full-stack social platform with Reels, iTunes-synced Stories, Socket.IO chat, and a native Android APK.",
       "stack": "React 19 · Redux · Express 5 · MongoDB · Socket.IO",
       "repoUrl": "https://github.com/nikhilxagr/Vistagram",
       "liveUrl": "https://myvistagram.vercel.app/",
-      "liveLabel": "Open the live site"
+      "liveLabel": "Open live site"
     },
     {
       "id": "whatsapp",
+      "index": "02",
+      "category": "Messaging & OTP",
       "name": "WhatsApp Clone",
-      "description": "Real-time 1-on-1 chat with 24h status stories, typing indicators, read receipts, and dual Email/SMS OTP auth.",
+      "description": "Real-time 1-on-1 chat featuring 24h status stories, typing indicators, read receipts, and dual OTP auth.",
       "stack": "React 19 · Node.js · Express 5 · Socket.IO · Twilio",
       "repoUrl": "https://github.com/nikhilxagr/whatsapp-fullstack-clone",
       "liveUrl": "https://whatsapp-webclone.vercel.app/",
-      "liveLabel": "Open the live site"
+      "liveLabel": "Open live site"
+    },
+    {
+      "id": "uber",
+      "index": "03",
+      "category": "Ride-hailing API",
+      "name": "Uber Clone",
+      "description": "MERN ride-platform backend with rider and driver registration, JWT authentication, and payload validation.",
+      "stack": "Node.js · Express · MongoDB · Mongoose · JWT",
+      "repoUrl": "https://github.com/nikhilxagr/Uber-Clone-with-MERN",
+      "liveUrl": "https://github.com/nikhilxagr/Uber-Clone-with-MERN#api-routes",
+      "liveLabel": "View API routes"
+    },
+    {
+      "id": "snapurl",
+      "index": "04",
+      "category": "Links & analytics",
+      "name": "snapURL",
+      "description": "MERN URL shortener generating collision-safe NanoID slugs with fast redirects and a click analytics dashboard.",
+      "stack": "React · React Router · Node.js · Express · MongoDB",
+      "repoUrl": "https://github.com/nikhilxagr/snapurl-URL-SHORTNER",
+      "liveUrl": "https://snapurl-url-shortner.vercel.app/",
+      "liveLabel": "Open live site"
     },
     {
       "id": "vaultguard",
+      "index": "05",
+      "category": "Credential security",
       "name": "VaultGuard",
       "description": "Zero-plaintext password vault with Argon2 key derivation, AES-256-GCM encryption, and Chrome MV3 autofill.",
       "stack": "React 19 · Express · MongoDB · Argon2 · AES-256-GCM",
       "repoUrl": "https://github.com/nikhilxagr/VaultGaurd-Credential-Manager",
       "liveUrl": "https://vault-gaurd-credential-manager.vercel.app/",
-      "liveLabel": "Open the live site"
-    },
-    {
-      "id": "skilltwin",
-      "name": "SkillTwin",
-      "description": "Evidence-based AI career twin corroborating resume claims against GitHub telemetry with ATS LaTeX output.",
-      "stack": "TypeScript · React 18 · Express · MongoDB · Gemini",
-      "repoUrl": "https://github.com/nikhilxagr/SkillTwin",
-      "liveUrl": "https://yourskilltwin.vercel.app",
-      "liveLabel": "Open the live site"
+      "liveLabel": "Open live site"
     }
   ],
   "stackGroups": [

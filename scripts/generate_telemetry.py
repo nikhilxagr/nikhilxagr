@@ -211,79 +211,77 @@ def fetch_all_data(profile: dict, cache_dir: Path | None = None) -> dict:
 
 
 def render_streak(t: Theme, data: dict) -> str:
-    w, h = STREAK_W, 132
+    """Render a 4-tile horizontal streak & telemetry strip distinct from centered ring layouts (784x136)."""
+    w, h = FULL_W, 136
     parts: list[str] = []
 
-    parts.append(
-        text_el(74, 54, f"{data['total']:,}", t.text_primary, size=28, weight=600, font=FONT_MONO, anchor="middle")
-    )
-    parts.append(text_el(74, 82, "Contributions", t.text_primary, size=13, weight=600, anchor="middle"))
-    parts.append(
-        text_el(74, 100, f"Since {fmt_month_year(data['startDate'])}", t.text_muted, size=11, anchor="middle")
-    )
-
-    parts.append(
-        f'  <rect x="166" y="8" width="156" height="114" rx="12" fill="{t.surface}" '
-        f'stroke="{t.accent}" stroke-opacity="0.45" />'
-    )
-    parts.append(f'  <circle cx="212" cy="25" r="3" fill="{t.accent}" />')
-    parts.append(text_el(221, 29, "ACTIVE STREAK", t.accent_text, size=10, weight=600, font=FONT_MONO))
-    parts.append(
-        text_el(
-            244,
-            66,
-            f"{data['currentStreak']}",
-            t.accent_text,
-            size=34,
-            weight=600,
-            font=FONT_MONO,
-            anchor="middle",
-            letter_spacing="-0.02em",
-        )
-    )
-    parts.append(text_el(244, 88, "Current streak", t.text_primary, size=13, weight=600, anchor="middle"))
-    since_lbl = f"Since {fmt_short_date(data['currentStart'])}" if data["currentStart"] else "Active"
-    parts.append(text_el(244, 106, since_lbl, t.text_muted, size=11, anchor="middle"))
-
-    parts.append(
-        text_el(
-            414,
-            54,
-            f"{data['longestStreak']}",
-            t.text_primary,
-            size=28,
-            weight=600,
-            font=FONT_MONO,
-            anchor="middle",
-        )
-    )
-    parts.append(text_el(414, 82, "Longest streak", t.text_primary, size=13, weight=600, anchor="middle"))
-    if data["longestEnd"] == data["endDate"]:
-        long_range = f"{fmt_short_date(data['longestStart'])} - now"
-    else:
-        long_range = f"{fmt_month_year(data['longestStart'])} - {fmt_month_year(data['longestEnd'])}"
-    parts.append(text_el(414, 100, long_range, t.text_muted, size=11, anchor="middle"))
-
-    return svg_wrap(w, h, "\n".join(parts), "GitHub contributions, current streak, and longest streak")
-
-
-def render_pace(t: Theme, data: dict) -> str:
-    w, h = PACE_W, 132
-    parts: list[str] = [
-        f'  <line x1="0" y1="18" x2="0" y2="114" stroke="{t.border}" />',
+    tiles = [
+        (f"{data['currentStreak']}d", "Current streak", f"Since {fmt_short_date(data['currentStart'])}", True),
+        (f"{data['total']:,}", "Contributions", f"Since {fmt_month_year(data['startDate'])}", False),
+        (f"{data['longestStreak']}d", "Longest streak", f"{fmt_short_date(data['longestStart'])} - now", False),
+        (f"{data['avgPerDay']} / d", "Daily average", f"Peak: {data['bestCount']} ({fmt_short_date(data['bestDate'])})", False),
     ]
 
-    rows = [
-        (f"{data['daysToMilestone']}", f"days to go until {data['nextMilestone']}"),
-        (f"{data['avgPerDay']}", "contributions a day, on average"),
-        (f"{data['bestCount']}", f"on the best day, {fmt_short_date(data['bestDate'])}"),
-    ]
-    for i, (num, desc) in enumerate(rows):
-        ry = 38 + i * 32
-        parts.append(text_el(50, ry, num, t.text_primary, size=16, weight=600, font=FONT_MONO, anchor="end"))
-        parts.append(text_el(64, ry, desc, t.text_secondary, size=12, weight=400))
+    tile_w = 187
+    gap = 12
+    for i, (val, title, sub, hi) in enumerate(tiles):
+        tx = i * (tile_w + gap)
+        stroke = t.accent if hi else t.border
+        stroke_op = ' stroke-opacity="0.55"' if hi else ""
+        parts.append(
+            f'  <rect x="{tx + 0.5}" y="0.5" width="{tile_w - 1}" height="86" rx="10" '
+            f'fill="{t.surface}" stroke="{stroke}"{stroke_op} />'
+        )
+        if hi:
+            parts.append(f'  <rect x="{tx + 12}" y="0.5" width="44" height="2.5" rx="1.25" fill="{t.accent}" />')
+            parts.append(f'  <circle cx="{tx + 16}" cy="18" r="3" fill="{t.accent}" />')
+            parts.append(text_el(tx + 25, 22, "Current streak", t.accent_text, size=11, weight=600))
+        else:
+            parts.append(text_el(tx + 14, 22, title, t.text_muted, size=11, weight=500))
 
-    return svg_wrap(w, h, "\n".join(parts), "Streak milestone, daily average, and best day")
+        parts.append(
+            text_el(
+                tx + 14,
+                54,
+                val,
+                t.accent_text if hi else t.text_primary,
+                size=23,
+                weight=600,
+                font=FONT_MONO,
+                letter_spacing="-0.02em",
+            )
+        )
+        parts.append(text_el(tx + 14, 73, sub, t.text_muted, size=10.5))
+
+    # Milestone progress bar underneath
+    cur = data["currentStreak"]
+    nxt = data["nextMilestone"]
+    pct = min(1.0, cur / nxt) if nxt else 1.0
+    parts.append(
+        text_el(
+            0,
+            110,
+            f"Streak milestone · {nxt}d goal",
+            t.text_secondary,
+            size=11.5,
+            weight=500,
+        )
+    )
+    parts.append(
+        text_el(
+            w,
+            110,
+            f"{cur} / {nxt}  ({data['daysToMilestone']} days to go)",
+            t.text_muted,
+            size=11,
+            font=FONT_MONO,
+            anchor="end",
+        )
+    )
+    parts.append(f'  <rect x="0" y="120" width="{w}" height="5" rx="2.5" fill="{t.surface_subtle}" />')
+    parts.append(f'  <rect x="0" y="120" width="{max(6, round(w * pct))}" height="5" rx="2.5" fill="{t.accent}" />')
+
+    return svg_wrap(w, h, "\n".join(parts), "GitHub streak, contributions, daily average, and milestone progress")
 
 
 def catmull_rom_path(points: list[tuple[float, float]]) -> str:
@@ -435,7 +433,6 @@ def main() -> None:
 
     for t in THEMES:
         (OUT_DIR / f"streak-{t.name}.svg").write_text(render_streak(t, data), encoding="utf-8")
-        (OUT_DIR / f"pace-{t.name}.svg").write_text(render_pace(t, data), encoding="utf-8")
         (OUT_DIR / f"activity-{t.name}.svg").write_text(render_activity_graph(t, data), encoding="utf-8")
         (OUT_DIR / f"languages-{t.name}.svg").write_text(render_languages(t, data), encoding="utf-8")
 
