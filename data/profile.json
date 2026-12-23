@@ -1,20 +1,27 @@
 {
   "username": "nikhilxagr",
   "name": "Nikhil Agrahari",
-  "role": "AI Full-Stack Developer & Defensive Security Researcher",
+  "role": "AI Full-Stack Developer & Security Researcher",
   "location": "Lucknow, India",
-  "availability": "Open for SWE Internships",
-  "tagline": "3rd-year BCA student at BBDU Lucknow building type-safe MERN, AI, and security-first web systems.",
-  "education": "BCA · BBDU Lucknow",
-  "dsaSummary": "150+ LC · 400+ GFG",
-  "securitySummary": "TryHackMe Top 1%",
+  "tagline": "3rd-year BCA student at BBDU Lucknow building type-safe MERN, AI, and security-first web applications.",
+  "education": "BCA (3rd Year) · BBDU Lucknow",
+  "availability": "Open for SWE / Full-Stack Internships",
+  "dsaSummary": "150+ LeetCode · 400+ GeeksforGeeks",
+  "securitySummary": "TryHackMe Top 1% · OWASP Top 10",
   "excludedReposFromLangs": [
     "daytona",
     "Reverse-engineer-anything",
     "public-apis"
   ],
-  "links": [
-    { "id": "portfolio", "label": "Portfolio", "url": "https://nikhilxagr.vercel.app/", "primary": true },
+  "topLinks": [
+    { "id": "portfolio", "label": "Portfolio", "url": "https://nikhilxagr.vercel.app/" },
+    { "id": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com/in/nikhilxagr" },
+    { "id": "email", "label": "Email", "url": "mailto:nikhilagrahari530@gmail.com" },
+    { "id": "coffee", "label": "Buy me a coffee", "url": "https://buymeacoffee.com/nikhilxagr", "accent": true }
+  ],
+  "footerLinks": [
+    { "id": "coffee", "label": "Buy me a coffee", "url": "https://buymeacoffee.com/nikhilxagr", "accent": true },
+    { "id": "portfolio", "label": "Portfolio", "url": "https://nikhilxagr.vercel.app/" },
     { "id": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com/in/nikhilxagr" },
     { "id": "leetcode", "label": "LeetCode", "url": "https://leetcode.com/u/nikhilxagr/" },
     { "id": "gfg", "label": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/profile/nikhilxagr" },
@@ -23,105 +30,66 @@
   ],
   "projects": [
     {
-      "id": "skilltwin",
-      "index": "01",
-      "tag": "AI Career Twin",
-      "name": "SkillTwin",
-      "description": "Corroborates resume claims against GitHub telemetry, runs role gap analysis, and compiles ATS-ready LaTeX resumes.",
-      "stack": ["TypeScript", "React 18", "Express", "MongoDB", "Gemini", "LaTeX"],
-      "repoUrl": "https://github.com/nikhilxagr/SkillTwin",
-      "liveUrl": "https://yourskilltwin.vercel.app",
-      "liveLabel": "Live app"
+      "id": "vistagram",
+      "name": "Vistagram",
+      "description": "Real-time social platform with Reels, iTunes-synced Stories, Socket.IO messaging, and a native Android APK.",
+      "stack": "React 19 · Redux · Express 5 · MongoDB · Socket.IO",
+      "repoUrl": "https://github.com/nikhilxagr/Vistagram",
+      "liveUrl": "https://myvistagram.vercel.app/",
+      "liveLabel": "Open the live site"
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp Clone",
+      "description": "Real-time 1-on-1 chat with 24h status stories, typing indicators, read receipts, and dual Email/SMS OTP auth.",
+      "stack": "React 19 · Node.js · Express 5 · Socket.IO · Twilio",
+      "repoUrl": "https://github.com/nikhilxagr/whatsapp-fullstack-clone",
+      "liveUrl": "https://whatsapp-webclone.vercel.app/",
+      "liveLabel": "Open the live site"
     },
     {
       "id": "vaultguard",
-      "index": "02",
-      "tag": "Credential Security",
       "name": "VaultGuard",
-      "description": "Zero-plaintext password vault with Argon2 key derivation, AES-256-GCM encryption at rest, and Chrome MV3 autofill.",
-      "stack": ["React 19", "Express", "MongoDB", "Argon2", "AES-256-GCM", "MV3"],
+      "description": "Zero-plaintext password vault with Argon2 key derivation, AES-256-GCM encryption, and Chrome MV3 autofill.",
+      "stack": "React 19 · Express · MongoDB · Argon2 · AES-256-GCM",
       "repoUrl": "https://github.com/nikhilxagr/VaultGaurd-Credential-Manager",
       "liveUrl": "https://vault-gaurd-credential-manager.vercel.app/",
-      "liveLabel": "Live app"
+      "liveLabel": "Open the live site"
     },
     {
-      "id": "kiranasaathi",
-      "index": "03",
-      "tag": "Offline-First PWA · GDG HackFest",
-      "name": "KiranaSathi",
-      "description": "Bilingual EN/HI counter billing and predictive reorder engine for kirana stores with IndexedDB and 1-tap WhatsApp POs.",
-      "stack": ["React 18", "TypeScript", "Dexie.js", "Workbox PWA", "Express", "Zod"],
-      "repoUrl": "https://github.com/nikhilxagr/KiranaSaathi-GDG-HACKFEST-MLH",
-      "liveUrl": "https://github.com/nikhilxagr/KiranaSaathi-GDG-HACKFEST-MLH#readme",
-      "liveLabel": "Architecture"
-    },
-    {
-      "id": "vistagram",
-      "index": "04",
-      "tag": "Real-Time Social · Web & APK",
-      "name": "Vistagram",
-      "description": "Full-stack social platform featuring Reels, iTunes-synced Stories, Socket.IO direct messaging, and a native Android APK.",
-      "stack": ["React 19", "Redux", "Express 5", "MongoDB", "Socket.IO", "Cloudinary"],
-      "repoUrl": "https://github.com/nikhilxagr/Vistagram",
-      "liveUrl": "https://myvistagram.vercel.app/",
-      "liveLabel": "Live app"
-    }
-  ],
-  "secondaryProjects": [
-    {
-      "id": "expensehub",
-      "name": "ExpenseHub",
-      "tag": "Full-Stack Ledger",
-      "description": "Hostel & daily expense tracker with Socket.IO live sync, integer-paise MongoDB math, and a read-only public dashboard.",
-      "stack": ["React", "TypeScript", "Express", "MongoDB", "Socket.IO"],
-      "url": "https://yourexphub.vercel.app/",
-      "repoUrl": "https://github.com/nikhilxagr/ExpenseHub"
-    },
-    {
-      "id": "codementor",
-      "name": "CodeMentor AI",
-      "tag": "AI DSA Companion",
-      "description": "Gemini-powered DSA mentoring API generating brute-to-optimal approaches, walkthroughs, and Big-O complexity analysis.",
-      "stack": ["Node.js", "Express", "MongoDB", "Gemini API", "JWT"],
-      "url": "https://github.com/nikhilxagr/Code-Mentor-AI",
-      "repoUrl": "https://github.com/nikhilxagr/Code-Mentor-AI"
+      "id": "skilltwin",
+      "name": "SkillTwin",
+      "description": "Evidence-based AI career twin corroborating resume claims against GitHub telemetry with ATS LaTeX output.",
+      "stack": "TypeScript · React 18 · Express · MongoDB · Gemini",
+      "repoUrl": "https://github.com/nikhilxagr/SkillTwin",
+      "liveUrl": "https://yourskilltwin.vercel.app",
+      "liveLabel": "Open the live site"
     }
   ],
   "stackGroups": [
     {
       "id": "frontend",
-      "title": "Frontend & product UI",
-      "subtitle": "Responsive, offline-capable web interfaces",
-      "items": ["React 19", "Next.js", "TypeScript", "Tailwind CSS", "Redux Toolkit", "Vite", "Dexie.js", "PWA"]
+      "title": "Frontend systems",
+      "subtitle": "Responsive, offline-capable web UIs.",
+      "items": ["React", "Next.js", "TypeScript", "Tailwind"]
     },
     {
       "id": "backend",
-      "title": "Backend, APIs & real-time",
-      "subtitle": "Validated REST services and live sockets",
-      "items": ["Node.js", "Express", "MongoDB", "Zod", "JWT & OAuth", "Socket.IO", "WebRTC", "REST APIs"]
+      "title": "Backend & real-time",
+      "subtitle": "Validated APIs, auth and live sockets.",
+      "items": ["Node.js", "Express", "MongoDB", "Socket.IO"]
     },
     {
       "id": "security",
-      "title": "Cybersecurity & defensive ops",
-      "subtitle": "App hardening, crypto & SOC practice",
-      "items": ["TryHackMe Top 1%", "OWASP Top 10", "AES-256-GCM", "Argon2", "Burp Suite", "Wireshark", "Nmap", "Kali Linux"]
+      "title": "Security & defense",
+      "subtitle": "App hardening, crypto and SOC labs.",
+      "items": ["OWASP Top 10", "AES-256", "Burp Suite", "Nmap"]
     },
     {
       "id": "delivery",
-      "title": "AI, languages & delivery",
-      "subtitle": "LLM workflows, DSA & reliable shipping",
-      "items": ["Python", "Gemini API", "C / Java", "Vitest", "Git & Actions", "Docker", "Vercel", "Render"]
+      "title": "AI, DSA & shipping",
+      "subtitle": "LLM workflows, 550+ DSA and CI/CD.",
+      "items": ["Python", "Gemini", "Docker", "Vercel"]
     }
-  ],
-  "focusPoints": [
-    "Shipping type-safe MERN & Next.js apps with clean API contracts",
-    "Hardening auth, encryption, and OWASP Top 10 defenses by default",
-    "Open to Full-Stack / SWE internships & security-minded builds"
-  ],
-  "practiceProfiles": [
-    { "platform": "LeetCode", "handle": "@nikhilxagr", "metric": "150+ solved (Python)" },
-    { "platform": "GeeksforGeeks", "handle": "@nikhilxagr", "metric": "400+ solved · 160-Day DSA" },
-    { "platform": "TryHackMe", "handle": "@nikhilxagr", "metric": "Top 1% · Security Labs" },
-    { "platform": "Portfolio", "handle": "nikhilxagr.vercel.app", "metric": "Projects & case studies" }
   ]
 }

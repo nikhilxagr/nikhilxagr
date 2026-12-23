@@ -1,33 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="188" viewBox="0 0 400 188" fill="none" role="img" aria-label="Repository footprint and language share">
-  <rect x="0.5" y="0.5" width="399" height="187" rx="12" fill="#0d1117" stroke="#26303d" />
-  <text x="20" y="28" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start">Repository footprint</text>
-  <text x="380" y="28" fill="#728094" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="500" text-anchor="end">33 authored · 40 public</text>
-  <rect x="20" y="42" width="360" height="8" rx="4" fill="#18202c" />
-  <rect x="20.0" y="42" width="168.5" height="8" rx="2" fill="#10b981" />
-  <rect x="190.0" y="42" width="129.6" height="8" rx="2" fill="#38bdf8" />
-  <rect x="321.1" y="42" width="25.2" height="8" rx="2" fill="#f59e0b" />
-  <rect x="347.8" y="42" width="11.5" height="8" rx="2" fill="#a78bfa" />
-  <rect x="360.8" y="42" width="11.2" height="8" rx="2" fill="#728094" />
-  <circle cx="25" cy="68" r="3.5" fill="#10b981" />
-  <text x="36" y="72" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">JavaScript</text>
-  <rect x="176" y="65" width="132" height="5" rx="2.5" fill="#18202c" />
-  <rect x="176" y="65" width="62" height="5" rx="2.5" fill="#10b981" />
-  <text x="380" y="72" fill="#a5b1c2" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="end">46.8%</text>
-  <circle cx="25" cy="89" r="3.5" fill="#38bdf8" />
-  <text x="36" y="93" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">TypeScript</text>
-  <rect x="176" y="86" width="132" height="5" rx="2.5" fill="#18202c" />
-  <rect x="176" y="86" width="48" height="5" rx="2.5" fill="#38bdf8" />
-  <text x="380" y="93" fill="#a5b1c2" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="end">36.0%</text>
-  <circle cx="25" cy="110" r="3.5" fill="#f59e0b" />
-  <text x="36" y="114" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Python</text>
-  <rect x="176" y="107" width="132" height="5" rx="2.5" fill="#18202c" />
-  <rect x="176" y="107" width="9" height="5" rx="2.5" fill="#f59e0b" />
-  <text x="380" y="114" fill="#a5b1c2" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="end">7.0%</text>
-  <circle cx="25" cy="131" r="3.5" fill="#a78bfa" />
-  <text x="36" y="135" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">CSS</text>
-  <rect x="176" y="128" width="132" height="5" rx="2.5" fill="#18202c" />
-  <rect x="176" y="128" width="4" height="5" rx="2.5" fill="#a78bfa" />
-  <text x="380" y="135" fill="#a5b1c2" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="end">3.2%</text>
-  <line x1="20" y1="150" x2="380" y2="150" stroke="#26303d" />
-  <text x="20" y="170" fill="#a5b1c2" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="500" text-anchor="start">46 stars   ·   30 pull requests   ·   367 active days</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="784" height="52" viewBox="0 0 784 52" fill="none" role="img" aria-label="Authored repository language breakdown">
+  <rect x="0" y="6" width="784" height="8" rx="4" fill="#1f2630" />
+  <rect x="0.0" y="6" width="383.9" height="8" rx="2" fill="#10b981" />
+  <rect x="385.9" y="6" width="295.4" height="8" rx="2" fill="#38bdf8" />
+  <rect x="683.3" y="6" width="53.6" height="8" rx="2" fill="#f59e0b" />
+  <rect x="738.9" y="6" width="26.0" height="8" rx="2" fill="#a78bfa" />
+  <rect x="766.8" y="6" width="17.2" height="8" rx="2" fill="#6e7781" />
+  <circle cx="4.0" cy="35" r="3.5" fill="#10b981" />
+  <text x="14.0" y="39" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">JavaScript  47.3%</text>
+  <circle cx="156.0" cy="35" r="3.5" fill="#38bdf8" />
+  <text x="166.0" y="39" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">TypeScript  36.4%</text>
+  <circle cx="308.0" cy="35" r="3.5" fill="#f59e0b" />
+  <text x="318.0" y="39" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Python  6.6%</text>
+  <circle cx="426.0" cy="35" r="3.5" fill="#a78bfa" />
+  <text x="436.0" y="39" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">CSS  3.2%</text>
+  <circle cx="523.0" cy="35" r="3.5" fill="#6e7781" />
+  <text x="533.0" y="39" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">HTML  3.1%</text>
 </svg>

@@ -33,6 +33,7 @@ jobs:
           python scripts/render_sections.py
           python scripts/generate_telemetry.py
           python scripts/build_readme.py
+          python scripts/validate_assets.py
 
       - name: Commit updated assets if changed
         run: |

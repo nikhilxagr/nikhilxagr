@@ -1,23 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="148" viewBox="0 0 400 148" fill="none" role="img" aria-label="AI, languages &amp; delivery">
-  <rect x="0.5" y="0.5" width="399" height="147" rx="12" fill="#0d1117" stroke="#26303d" />
-  <g transform="translate(20, 19)" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" color="#34d399"><rect x="4.5" y="4.5" width="7" height="7" rx="1" /><path d="M6.5 2v2.5M9.5 2v2.5M6.5 11.5V14M9.5 11.5V14M2 6.5h2.5M2 9.5h2.5M11.5 6.5H14M11.5 9.5H14" /></g>
-  <text x="44" y="31" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start">AI, languages &amp; delivery</text>
-  <text x="20" y="52" fill="#728094" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">LLM workflows, DSA &amp; reliable shipping</text>
-  <line x1="20" y1="64" x2="380" y2="64" stroke="#26303d" />
-  <rect x="20" y="78" width="55" height="24" rx="6" fill="#121821" stroke="#26303d" />
-  <text x="29" y="93.8" fill="#a5b1c2" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Python</text>
-  <rect x="81" y="78" width="79" height="24" rx="6" fill="#121821" stroke="#26303d" />
-  <text x="90" y="93.8" fill="#a5b1c2" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Gemini API</text>
-  <rect x="166" y="78" width="67" height="24" rx="6" fill="#121821" stroke="#26303d" />
-  <text x="175" y="93.8" fill="#a5b1c2" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">C / Java</text>
-  <rect x="239" y="78" width="55" height="24" rx="6" fill="#121821" stroke="#26303d" />
-  <text x="248" y="93.8" fill="#a5b1c2" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Vitest</text>
-  <rect x="20" y="108" width="97" height="24" rx="6" fill="#121821" stroke="#26303d" />
-  <text x="29" y="123.8" fill="#a5b1c2" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Git &amp; Actions</text>
-  <rect x="123" y="108" width="55" height="24" rx="6" fill="#121821" stroke="#26303d" />
-  <text x="132" y="123.8" fill="#a5b1c2" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Docker</text>
-  <rect x="184" y="108" width="55" height="24" rx="6" fill="#121821" stroke="#26303d" />
-  <text x="193" y="123.8" fill="#a5b1c2" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Vercel</text>
-  <rect x="245" y="108" width="55" height="24" rx="6" fill="#121821" stroke="#26303d" />
-  <text x="254" y="123.8" fill="#a5b1c2" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Render</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="92" viewBox="0 0 390 92" fill="none" role="img" aria-label="AI, DSA &amp; shipping">
+  <text x="0" y="20" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start">AI, DSA &amp; shipping</text>
+  <text x="0" y="42" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">LLM workflows, 550+ DSA and CI/CD.</text>
+  <g transform="translate(0.0, 58)" stroke="#34d399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" color="#34d399"><path d="M7 2L12 7 7 12 2 7 7 2z" /></g>
+  <text x="18.0" y="70" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Python</text>
+  <g transform="translate(75.0, 58)" stroke="#34d399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" color="#34d399"><path d="M7 2L12 7 7 12 2 7 7 2z" /></g>
+  <text x="93.0" y="70" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Gemini</text>
+  <g transform="translate(150.0, 58)" stroke="#34d399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" color="#34d399"><path d="M7 2L12 7 7 12 2 7 7 2z" /></g>
+  <text x="168.0" y="70" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Docker</text>
+  <g transform="translate(225.0, 58)" stroke="#34d399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" color="#34d399"><path d="M7 2L12 7 7 12 2 7 7 2z" /></g>
+  <text x="243.0" y="70" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Vercel</text>
 </svg>

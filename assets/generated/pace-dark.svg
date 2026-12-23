@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="132" viewBox="0 0 292 132" fill="none" role="img" aria-label="Streak milestone, daily average, and best day">
+  <line x1="0" y1="18" x2="0" y2="114" stroke="#2a323d" />
+  <text x="50" y="38" fill="#f0f6fc" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="600" text-anchor="end">32</text>
+  <text x="64" y="38" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">days to go until 400</text>
+  <text x="50" y="70" fill="#f0f6fc" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="600" text-anchor="end">4.3</text>
+  <text x="64" y="70" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">contributions a day, on average</text>
+  <text x="50" y="102" fill="#f0f6fc" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="600" text-anchor="end">27</text>
+  <text x="64" y="102" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">on the best day, 23 Jan 2026</text>
+</svg>

@@ -1,23 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="148" viewBox="0 0 400 148" fill="none" role="img" aria-label="Frontend &amp; product UI">
-  <rect x="0.5" y="0.5" width="399" height="147" rx="12" fill="#ffffff" stroke="#dbe3ec" />
-  <g transform="translate(20, 19)" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" color="#047857"><path d="M8 2L2 5.2 8 8.4l6-3.2L8 2z" /><path d="M2 8l6 3.2L14 8M2 10.8L8 14l6-3.2" /></g>
-  <text x="44" y="31" fill="#0f172a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start">Frontend &amp; product UI</text>
-  <text x="20" y="52" fill="#64748b" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Responsive, offline-capable web interfaces</text>
-  <line x1="20" y1="64" x2="380" y2="64" stroke="#dbe3ec" />
-  <rect x="20" y="78" width="67" height="24" rx="6" fill="#f8fafc" stroke="#dbe3ec" />
-  <text x="29" y="93.8" fill="#475569" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">React 19</text>
-  <rect x="93" y="78" width="61" height="24" rx="6" fill="#f8fafc" stroke="#dbe3ec" />
-  <text x="102" y="93.8" fill="#475569" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Next.js</text>
-  <rect x="160" y="78" width="79" height="24" rx="6" fill="#f8fafc" stroke="#dbe3ec" />
-  <text x="169" y="93.8" fill="#475569" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">TypeScript</text>
-  <rect x="245" y="78" width="91" height="24" rx="6" fill="#f8fafc" stroke="#dbe3ec" />
-  <text x="254" y="93.8" fill="#475569" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Tailwind CSS</text>
-  <rect x="20" y="108" width="97" height="24" rx="6" fill="#f8fafc" stroke="#dbe3ec" />
-  <text x="29" y="123.8" fill="#475569" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Redux Toolkit</text>
-  <rect x="123" y="108" width="42" height="24" rx="6" fill="#f8fafc" stroke="#dbe3ec" />
-  <text x="132" y="123.8" fill="#475569" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Vite</text>
-  <rect x="171" y="108" width="67" height="24" rx="6" fill="#f8fafc" stroke="#dbe3ec" />
-  <text x="180" y="123.8" fill="#475569" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">Dexie.js</text>
-  <rect x="244" y="108" width="36" height="24" rx="6" fill="#f8fafc" stroke="#dbe3ec" />
-  <text x="253" y="123.8" fill="#475569" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500">PWA</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="92" viewBox="0 0 390 92" fill="none" role="img" aria-label="Frontend systems">
+  <text x="0" y="20" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start">Frontend systems</text>
+  <text x="0" y="42" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Responsive, offline-capable web UIs.</text>
+  <g transform="translate(0.0, 58)" stroke="#047857" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" color="#047857"><rect x="2.5" y="2.5" width="9" height="9" rx="2" /></g>
+  <text x="18.0" y="70" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">React</text>
+  <g transform="translate(68.0, 58)" stroke="#047857" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" color="#047857"><rect x="2.5" y="2.5" width="9" height="9" rx="2" /></g>
+  <text x="86.0" y="70" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Next.js</text>
+  <g transform="translate(150.0, 58)" stroke="#047857" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" color="#047857"><rect x="2.5" y="2.5" width="9" height="9" rx="2" /></g>
+  <text x="168.0" y="70" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">TypeScript</text>
+  <g transform="translate(252.0, 58)" stroke="#047857" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" color="#047857"><rect x="2.5" y="2.5" width="9" height="9" rx="2" /></g>
+  <text x="270.0" y="70" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Tailwind</text>
 </svg>
