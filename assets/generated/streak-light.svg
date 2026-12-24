@@ -1,6 +1,5 @@
-<<<<<<< HEAD
 <svg xmlns="http://www.w3.org/2000/svg" width="784" height="152" viewBox="0 0 784 152" fill="none" role="img" aria-label="GitHub contributions, current streak, longest streak, and pace">
-  <text x="76" y="66" fill="#1f2328" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="28" font-weight="600" text-anchor="middle">1,599</text>
+  <text x="76" y="66" fill="#1f2328" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="28" font-weight="600" text-anchor="middle">1,600</text>
   <text x="76" y="114" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Contributions</text>
   <text x="76" y="134" fill="#6e7781" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" text-anchor="middle">Since Dec 2025</text>
   <line x1="158" y1="24" x2="158" y2="136" stroke="#d8dee4" />
@@ -20,32 +19,4 @@
   <text x="562" y="82" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">contributions a day, on average</text>
   <text x="548" y="116" fill="#1f2328" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="600" text-anchor="end">27</text>
   <text x="562" y="116" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">on the best day, 23 Jan 2026</text>
-=======
-<svg xmlns="http://www.w3.org/2000/svg" width="784" height="136" viewBox="0 0 784 136" fill="none" role="img" aria-label="GitHub streak, contributions, daily average, and milestone progress">
-  <rect x="0.5" y="0.5" width="186" height="86" rx="10" fill="#f6f8fa" stroke="#059669" stroke-opacity="0.55" />
-  <rect x="12" y="0.5" width="44" height="2.5" rx="1.25" fill="#059669" />
-  <circle cx="16" cy="18" r="3" fill="#059669" />
-  <text x="25" y="22" fill="#047857" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" text-anchor="start">Current streak</text>
-  <text x="14" y="54" fill="#047857" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="23" font-weight="600" text-anchor="start" letter-spacing="-0.02em">369d</text>
-  <text x="14" y="73" fill="#6e7781" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" text-anchor="start">Since 21 Dec 2025</text>
-  <rect x="199.5" y="0.5" width="186" height="86" rx="10" fill="#f6f8fa" stroke="#d8dee4" />
-  <text x="213" y="22" fill="#6e7781" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start">Contributions</text>
-  <text x="213" y="54" fill="#1f2328" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="23" font-weight="600" text-anchor="start" letter-spacing="-0.02em">1,599</text>
-  <text x="213" y="73" fill="#6e7781" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" text-anchor="start">Since Dec 2025</text>
-  <rect x="398.5" y="0.5" width="186" height="86" rx="10" fill="#f6f8fa" stroke="#d8dee4" />
-  <text x="412" y="22" fill="#6e7781" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start">Longest streak</text>
-  <text x="412" y="54" fill="#1f2328" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="23" font-weight="600" text-anchor="start" letter-spacing="-0.02em">369d</text>
-  <text x="412" y="73" fill="#6e7781" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" text-anchor="start">21 Dec 2025 - now</text>
-  <rect x="597.5" y="0.5" width="186" height="86" rx="10" fill="#f6f8fa" stroke="#d8dee4" />
-  <text x="611" y="22" fill="#6e7781" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start">Daily average</text>
-  <text x="611" y="54" fill="#1f2328" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="23" font-weight="600" text-anchor="start" letter-spacing="-0.02em">4.3 / d</text>
-  <text x="611" y="73" fill="#6e7781" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" text-anchor="start">Peak: 27 (23 Jan 2026)</text>
-  <text x="0" y="110" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" text-anchor="start">Streak milestone · 400d goal</text>
-  <text x="784" y="110" fill="#6e7781" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="end">369 / 400  (31 days to go)</text>
-  <rect x="0" y="120" width="784" height="5" rx="2.5" fill="#eaeef2" />
-  <rect x="0" y="120" width="723" height="5" rx="2.5" fill="#059669" />
-<<<<<<< Updated upstream
-=======
->>>>>>> 677c19c14b946410519fbdb1a3c64d6e46c4b7a3
->>>>>>> Stashed changes
 </svg>
