@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 import urllib.request
@@ -210,78 +211,116 @@ def fetch_all_data(profile: dict, cache_dir: Path | None = None) -> dict:
     }
 
 
+def arc_path(cx: float, cy: float, r: float, start_deg: float, end_deg: float) -> str:
+    """SVG elliptical arc path from start_deg to end_deg (0 deg = 12 o'clock, clockwise)."""
+    sweep = max(1.0, min(359.5, end_deg - start_deg))
+    a1 = math.radians(start_deg - 90.0)
+    a2 = math.radians(start_deg + sweep - 90.0)
+    x1, y1 = cx + r * math.cos(a1), cy + r * math.sin(a1)
+    x2, y2 = cx + r * math.cos(a2), cy + r * math.sin(a2)
+    large = 1 if sweep > 180.0 else 0
+    return f"M {x1:.2f} {y1:.2f} A {r} {r} 0 {large} 1 {x2:.2f} {y2:.2f}"
+
+
 def render_streak(t: Theme, data: dict) -> str:
-    """Render a 4-tile horizontal streak & telemetry strip distinct from centered ring layouts (784x136)."""
-    w, h = FULL_W, 136
+    """Render 3-column streak (with progress ring + flame) alongside pace stats (784x152)."""
+    w, h = FULL_W, 152
     parts: list[str] = []
 
-    tiles = [
-        (f"{data['currentStreak']}d", "Current streak", f"Since {fmt_short_date(data['currentStart'])}", True),
-        (f"{data['total']:,}", "Contributions", f"Since {fmt_month_year(data['startDate'])}", False),
-        (f"{data['longestStreak']}d", "Longest streak", f"{fmt_short_date(data['longestStart'])} - now", False),
-        (f"{data['avgPerDay']} / d", "Daily average", f"Peak: {data['bestCount']} ({fmt_short_date(data['bestDate'])})", False),
-    ]
+    # Col 1: Contributions
+    c1x = 76
+    parts.append(
+        text_el(c1x, 66, f"{data['total']:,}", t.text_primary, size=28, weight=600, font=FONT_MONO, anchor="middle")
+    )
+    parts.append(text_el(c1x, 114, "Contributions", t.text_primary, size=13, weight=600, anchor="middle"))
+    parts.append(
+        text_el(c1x, 134, f"Since {fmt_month_year(data['startDate'])}", t.text_muted, size=11, anchor="middle")
+    )
 
-    tile_w = 187
-    gap = 12
-    for i, (val, title, sub, hi) in enumerate(tiles):
-        tx = i * (tile_w + gap)
-        stroke = t.accent if hi else t.border
-        stroke_op = ' stroke-opacity="0.55"' if hi else ""
-        parts.append(
-            f'  <rect x="{tx + 0.5}" y="0.5" width="{tile_w - 1}" height="86" rx="10" '
-            f'fill="{t.surface}" stroke="{stroke}"{stroke_op} />'
-        )
-        if hi:
-            parts.append(f'  <rect x="{tx + 12}" y="0.5" width="44" height="2.5" rx="1.25" fill="{t.accent}" />')
-            parts.append(f'  <circle cx="{tx + 16}" cy="18" r="3" fill="{t.accent}" />')
-            parts.append(text_el(tx + 25, 22, "Current streak", t.accent_text, size=11, weight=600))
-        else:
-            parts.append(text_el(tx + 14, 22, title, t.text_muted, size=11, weight=500))
+    # Divider 1
+    parts.append(f'  <line x1="158" y1="24" x2="158" y2="136" stroke="{t.border}" />')
 
-        parts.append(
-            text_el(
-                tx + 14,
-                54,
-                val,
-                t.accent_text if hi else t.text_primary,
-                size=23,
-                weight=600,
-                font=FONT_MONO,
-                letter_spacing="-0.02em",
-            )
-        )
-        parts.append(text_el(tx + 14, 73, sub, t.text_muted, size=10.5))
-
-    # Milestone progress bar underneath
+    # Col 2: Current streak ring + flame
+    cx, cy, r = 248.0, 56.0, 36.0
     cur = data["currentStreak"]
     nxt = data["nextMilestone"]
     pct = min(1.0, cur / nxt) if nxt else 1.0
-    parts.append(
-        text_el(
-            0,
-            110,
-            f"Streak milestone · {nxt}d goal",
-            t.text_secondary,
-            size=11.5,
-            weight=500,
-        )
-    )
-    parts.append(
-        text_el(
-            w,
-            110,
-            f"{cur} / {nxt}  ({data['daysToMilestone']} days to go)",
-            t.text_muted,
-            size=11,
-            font=FONT_MONO,
-            anchor="end",
-        )
-    )
-    parts.append(f'  <rect x="0" y="120" width="{w}" height="5" rx="2.5" fill="{t.surface_subtle}" />')
-    parts.append(f'  <rect x="0" y="120" width="{max(6, round(w * pct))}" height="5" rx="2.5" fill="{t.accent}" />')
 
-    return svg_wrap(w, h, "\n".join(parts), "GitHub streak, contributions, daily average, and milestone progress")
+    # Gap at 12 o'clock (-18deg .. +18deg) for crisp flame placement
+    track_d = arc_path(cx, cy, r, 18.0, 342.0)
+    parts.append(
+        f'  <path d="{track_d}" stroke="{t.surface_subtle}" stroke-width="5" stroke-linecap="round" fill="none" />'
+    )
+    # Progress sweeps clockwise from +18deg up to +342deg (324deg span)
+    sweep_end = 18.0 + max(8.0, 324.0 * pct)
+    prog_d = arc_path(cx, cy, r, 18.0, sweep_end)
+    parts.append(
+        f'  <path d="{prog_d}" stroke="{t.accent}" stroke-width="5" stroke-linecap="round" fill="none" />'
+    )
+
+    # Crisp vector flame centered at top of ring (cx=248, y=8..24)
+    parts.append(
+        f'  <path d="M248.5 7.5 C248.5 7.5 254.5 13 254.5 18 C254.5 21.4 251.8 24 248 24 '
+        f'C244.2 24 241.5 21.4 241.5 18 C241.5 15.8 242.7 13.8 244.2 12.4 '
+        f'C244.2 14.2 245.4 15.2 246.3 15.2 C246.3 12.2 248.5 7.5 248.5 7.5 Z" '
+        f'fill="{t.accent}" />'
+    )
+
+    parts.append(
+        text_el(
+            cx,
+            66,
+            f"{cur}",
+            t.text_primary,
+            size=28,
+            weight=600,
+            font=FONT_MONO,
+            anchor="middle",
+            letter_spacing="-0.02em",
+        )
+    )
+    parts.append(text_el(cx, 114, "Current streak", t.accent_text, size=13, weight=600, anchor="middle"))
+    since_lbl = f"Since {fmt_short_date(data['currentStart'])}" if data["currentStart"] else "Active"
+    parts.append(text_el(cx, 134, since_lbl, t.text_muted, size=11, anchor="middle"))
+
+    # Divider 2
+    parts.append(f'  <line x1="338" y1="24" x2="338" y2="136" stroke="{t.border}" />')
+
+    # Col 3: Longest streak
+    c3x = 420
+    parts.append(
+        text_el(
+            c3x,
+            66,
+            f"{data['longestStreak']}",
+            t.text_primary,
+            size=28,
+            weight=600,
+            font=FONT_MONO,
+            anchor="middle",
+        )
+    )
+    parts.append(text_el(c3x, 114, "Longest streak", t.text_primary, size=13, weight=600, anchor="middle"))
+    if data["longestEnd"] == data["endDate"]:
+        long_range = f"{fmt_short_date(data['longestStart'])} to now"
+    else:
+        long_range = f"{fmt_month_year(data['longestStart'])} - {fmt_month_year(data['longestEnd'])}"
+    parts.append(text_el(c3x, 134, long_range, t.text_muted, size=11, anchor="middle"))
+
+    # Right Pace Column
+    pace_rows = [
+        (f"{data['daysToMilestone']}", f"days to go until {nxt}"),
+        (f"{data['avgPerDay']}", "contributions a day, on average"),
+        (f"{data['bestCount']}", f"on the best day, {fmt_short_date(data['bestDate'])}"),
+    ]
+    for i, (num, desc) in enumerate(pace_rows):
+        ry = 48 + i * 34
+        parts.append(
+            text_el(548, ry, num, t.text_primary, size=16, weight=600, font=FONT_MONO, anchor="end")
+        )
+        parts.append(text_el(562, ry, desc, t.text_secondary, size=12, weight=400))
+
+    return svg_wrap(w, h, "\n".join(parts), "GitHub contributions, current streak, longest streak, and pace")
 
 
 def catmull_rom_path(points: list[tuple[float, float]]) -> str:
