@@ -164,20 +164,37 @@ def fetch_languages(own_repos: list[dict], excluded: set[str], token: str | None
     ]
 
 
+def fetch_all_contributions(username: str, start_year: int, token: str | None) -> list[tuple[str, int, int]]:
+    """Fetch full multi-year daily contribution history from start_year through current year."""
+    today_iso = dt.date.today().isoformat()
+    end_year = dt.date.today().year
+    by_date: dict[str, tuple[str, int, int]] = {}
+    for yr in range(start_year, end_year + 1):
+        html_text = http_get(
+            f"https://github.com/users/{username}/contributions?from={yr}-01-01&to={yr}-12-31",
+            token,
+        )
+        for d, c, lvl in parse_contributions(html_text):
+            if d <= today_iso:
+                by_date[d] = (d, c, lvl)
+
+    ordered = [by_date[k] for k in sorted(by_date)]
+    first_active = next((d for d, c, _ in ordered if c > 0), "")
+    if first_active:
+        ordered = [item for item in ordered if item[0] >= first_active]
+    return ordered
+
+
 def fetch_all_data(profile: dict, cache_dir: Path | None = None) -> dict:
     username = profile["username"]
     excluded = set(profile.get("excludedReposFromLangs", []))
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 
-    if cache_dir and (cache_dir / "nikhil_contributions.html").exists():
-        contrib_html = (cache_dir / "nikhil_contributions.html").read_text(encoding="utf-8")
-    else:
-        contrib_html = http_get(f"https://github.com/users/{username}/contributions", token)
-
-    stats = compute_stats(parse_contributions(contrib_html))
-
+    start_year = int(profile.get("joinedYear", 2024))
     try:
         user_json = json.loads(http_get(f"https://api.github.com/users/{username}", token))
+        if user_json.get("created_at"):
+            start_year = int(str(user_json["created_at"])[:4])
         repos_json = json.loads(
             http_get(f"https://api.github.com/users/{username}/repos?per_page=100&sort=updated", token)
         )
@@ -201,6 +218,15 @@ def fetch_all_data(profile: dict, cache_dir: Path | None = None) -> dict:
         public_repos = 40
         own_count = 33
         total_stars = 46
+
+    if cache_dir and (cache_dir / "nikhil_contributions.html").exists():
+        contrib_days = parse_contributions(
+            (cache_dir / "nikhil_contributions.html").read_text(encoding="utf-8")
+        )
+    else:
+        contrib_days = fetch_all_contributions(username, start_year, token)
+
+    stats = compute_stats(contrib_days)
 
     return {
         **stats,
