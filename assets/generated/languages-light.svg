@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="784" height="52" viewBox="0 0 784 52" fill="none" role="img" aria-label="Authored repository language breakdown">
   <rect x="0" y="6" width="784" height="8" rx="4" fill="#eaeef2" />
-  <rect x="0.0" y="6" width="381.8" height="8" rx="2" fill="#059669" />
-  <rect x="383.8" y="6" width="295.3" height="8" rx="2" fill="#0284c7" />
-  <rect x="681.1" y="6" width="56.3" height="8" rx="2" fill="#d97706" />
-  <rect x="739.4" y="6" width="26.1" height="8" rx="2" fill="#7c3aed" />
-  <rect x="767.5" y="6" width="16.5" height="8" rx="2" fill="#6e7781" />
+  <rect x="0.0" y="6" width="387.9" height="8" rx="2" fill="#059669" />
+  <rect x="389.9" y="6" width="290.1" height="8" rx="2" fill="#0284c7" />
+  <rect x="682.1" y="6" width="55.4" height="8" rx="2" fill="#d97706" />
+  <rect x="739.5" y="6" width="26.1" height="8" rx="2" fill="#7c3aed" />
+  <rect x="767.6" y="6" width="16.4" height="8" rx="2" fill="#6e7781" />
   <circle cx="4.0" cy="35" r="3.5" fill="#059669" />
-  <text x="14.0" y="39" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">JavaScript  46.8%</text>
+  <text x="14.0" y="39" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">JavaScript  47.6%</text>
   <circle cx="156.0" cy="35" r="3.5" fill="#0284c7" />
-  <text x="166.0" y="39" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">TypeScript  36.2%</text>
+  <text x="166.0" y="39" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">TypeScript  35.6%</text>
   <circle cx="308.0" cy="35" r="3.5" fill="#d97706" />
-  <text x="318.0" y="39" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Python  6.9%</text>
+  <text x="318.0" y="39" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Python  6.8%</text>
   <circle cx="426.0" cy="35" r="3.5" fill="#7c3aed" />
   <text x="436.0" y="39" fill="#59636e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">CSS  3.2%</text>
   <circle cx="523.0" cy="35" r="3.5" fill="#6e7781" />
