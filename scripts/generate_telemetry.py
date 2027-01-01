@@ -1,4 +1,4 @@
-"""Fetch GitHub activity & repo metrics and render minimal telemetry + contribution graph SVGs."""
+"""Fetch GitHub activity & repo metrics and render clean editorial telemetry SVGs."""
 
 from __future__ import annotations
 
@@ -12,16 +12,15 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-from theme import FONT_MONO, THEMES, Theme, svg_wrap, text_el
+from theme import FONT_SANS, THEMES, Theme, svg_wrap, text_el
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "profile.json"
 LANG_CACHE_PATH = ROOT / "data" / "languages_cache.json"
 OUT_DIR = ROOT / "assets" / "generated"
 
+COL_W = 390
 FULL_W = 784
-STREAK_W = 488
-PACE_W = 292
 
 
 def http_get(url: str, token: str | None = None) -> str:
@@ -62,6 +61,13 @@ def fmt_month_year(iso_date: str) -> str:
     return dt.date.fromisoformat(iso_date).strftime("%b %Y")
 
 
+def next_step(val: int, steps: list[int]) -> int:
+    for s in steps:
+        if val < s:
+            return s
+    return ((val // 500) + 1) * 500
+
+
 def compute_stats(days: list[tuple[str, int, int]]) -> dict:
     total = sum(c for _, c, _ in days)
     active_days = sum(1 for _, c, _ in days if c > 0)
@@ -95,25 +101,17 @@ def compute_stats(days: list[tuple[str, int, int]]) -> dict:
         else:
             break
 
+    # Trailing 52 weeks for the smooth contribution graph
+    trailing_days = days[-366:]
     weeks: list[tuple[str, int]] = []
-    if days:
-        for i in range(0, len(days), 7):
-            chunk = days[i : i + 7]
+    if trailing_days:
+        for i in range(0, len(trailing_days), 7):
+            chunk = trailing_days[i : i + 7]
             if len(chunk) >= 4 or len(weeks) == 0:
                 weeks.append((chunk[0][0], sum(c for _, c, _ in chunk)))
 
-    if current < 100:
-        next_milestone = 100
-    elif current < 365:
-        next_milestone = 365
-    elif current < 400:
-        next_milestone = 400
-    elif current < 500:
-        next_milestone = 500
-    else:
-        next_milestone = ((current // 100) + 1) * 100
+    next_milestone = next_step(current, [100, 365, 400, 500, 600, 750, 1000])
     days_to_milestone = max(0, next_milestone - current)
-
     avg = total / len(days) if days else 0.0
     return {
         "days": days,
@@ -165,7 +163,6 @@ def fetch_languages(own_repos: list[dict], excluded: set[str], token: str | None
 
 
 def fetch_all_contributions(username: str, start_year: int, token: str | None) -> list[tuple[str, int, int]]:
-    """Fetch full multi-year daily contribution history from start_year through current year."""
     today_iso = dt.date.today().isoformat()
     end_year = dt.date.today().year
     by_date: dict[str, tuple[str, int, int]] = {}
@@ -191,20 +188,36 @@ def fetch_all_data(profile: dict, cache_dir: Path | None = None) -> dict:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 
     start_year = int(profile.get("joinedYear", 2024))
+    followers = 150
+    total_prs = 30
+    public_repos = 40
+    own_count = 33
+    total_stars = 46
+    top_langs: list[dict] = []
+
     try:
         user_json = json.loads(http_get(f"https://api.github.com/users/{username}", token))
         if user_json.get("created_at"):
             start_year = int(str(user_json["created_at"])[:4])
+        followers = int(user_json.get("followers", followers))
+        public_repos = int(user_json.get("public_repos", public_repos))
+
         repos_json = json.loads(
             http_get(f"https://api.github.com/users/{username}/repos?per_page=100&sort=updated", token)
         )
         own_repos = [r for r in repos_json if not r.get("fork")]
+        own_count = len(own_repos)
         total_stars = sum(int(r.get("stargazers_count", 0)) for r in repos_json)
         top_langs = fetch_languages(own_repos, excluded, token)
-        public_repos = int(user_json.get("public_repos", len(repos_json)))
-        own_count = len(own_repos)
+
+        try:
+            pr_json = json.loads(
+                http_get(f"https://api.github.com/search/issues?q=author:{username}+type:pr", token)
+            )
+            total_prs = int(pr_json.get("total_count", total_prs))
+        except Exception:
+            pass
     except Exception:
-        # Safe fallback if unauthenticated GitHub REST rate limit is hit locally
         cached_langs = (
             json.loads(LANG_CACHE_PATH.read_text(encoding="utf-8"))
             if LANG_CACHE_PATH.exists()
@@ -215,9 +228,6 @@ def fetch_all_data(profile: dict, cache_dir: Path | None = None) -> dict:
             {"name": k, "bytes": v, "pct": round((v / total_bytes) * 100, 1)}
             for k, v in sorted(cached_langs.items(), key=lambda x: x[1], reverse=True)[:5]
         ]
-        public_repos = 40
-        own_count = 33
-        total_stars = 46
 
     if cache_dir and (cache_dir / "nikhil_contributions.html").exists():
         contrib_days = parse_contributions(
@@ -227,18 +237,18 @@ def fetch_all_data(profile: dict, cache_dir: Path | None = None) -> dict:
         contrib_days = fetch_all_contributions(username, start_year, token)
 
     stats = compute_stats(contrib_days)
-
     return {
         **stats,
         "publicRepos": public_repos,
         "ownRepos": own_count,
         "totalStars": total_stars,
+        "totalPrs": total_prs,
+        "followers": followers,
         "languages": top_langs,
     }
 
 
 def arc_path(cx: float, cy: float, r: float, start_deg: float, end_deg: float) -> str:
-    """SVG elliptical arc path from start_deg to end_deg (0 deg = 12 o'clock, clockwise)."""
     sweep = max(1.0, min(359.5, end_deg - start_deg))
     a1 = math.radians(start_deg - 90.0)
     a2 = math.radians(start_deg + sweep - 90.0)
@@ -249,42 +259,34 @@ def arc_path(cx: float, cy: float, r: float, start_deg: float, end_deg: float) -
 
 
 def render_streak(t: Theme, data: dict) -> str:
-    """Render 3-column streak (with progress ring + flame) alongside pace stats (784x152)."""
+    """Clean editorial 3-column streak + pace summary using sans-serif typography (784x152)."""
     w, h = FULL_W, 152
     parts: list[str] = []
 
-    # Col 1: Contributions
     c1x = 76
+    parts.append(text_el(c1x, 66, f"{data['total']:,}", t.text_primary, size=28, weight=700, anchor="middle"))
+    parts.append(text_el(c1x, 114, "Contributions", t.text_primary, size=14, weight=600, anchor="middle"))
     parts.append(
-        text_el(c1x, 66, f"{data['total']:,}", t.text_primary, size=28, weight=600, font=FONT_MONO, anchor="middle")
-    )
-    parts.append(text_el(c1x, 114, "Contributions", t.text_primary, size=13, weight=600, anchor="middle"))
-    parts.append(
-        text_el(c1x, 134, f"Since {fmt_month_year(data['startDate'])}", t.text_muted, size=11, anchor="middle")
+        text_el(c1x, 134, f"Since {fmt_month_year(data['startDate'])}", t.text_muted, size=12, anchor="middle")
     )
 
-    # Divider 1
     parts.append(f'  <line x1="158" y1="24" x2="158" y2="136" stroke="{t.border}" />')
 
-    # Col 2: Current streak ring + flame
     cx, cy, r = 248.0, 56.0, 36.0
     cur = data["currentStreak"]
     nxt = data["nextMilestone"]
     pct = min(1.0, cur / nxt) if nxt else 1.0
 
-    # Gap at 12 o'clock (-18deg .. +18deg) for crisp flame placement
     track_d = arc_path(cx, cy, r, 18.0, 342.0)
     parts.append(
-        f'  <path d="{track_d}" stroke="{t.surface_subtle}" stroke-width="5" stroke-linecap="round" fill="none" />'
+        f'  <path d="{track_d}" stroke="{t.accent_track}" stroke-width="5" stroke-linecap="round" fill="none" />'
     )
-    # Progress sweeps clockwise from +18deg up to +342deg (324deg span)
     sweep_end = 18.0 + max(8.0, 324.0 * pct)
     prog_d = arc_path(cx, cy, r, 18.0, sweep_end)
     parts.append(
         f'  <path d="{prog_d}" stroke="{t.accent}" stroke-width="5" stroke-linecap="round" fill="none" />'
     )
 
-    # Crisp vector flame centered at top of ring (cx=248, y=8..24)
     parts.append(
         f'  <path d="M248.5 7.5 C248.5 7.5 254.5 13 254.5 18 C254.5 21.4 251.8 24 248 24 '
         f'C244.2 24 241.5 21.4 241.5 18 C241.5 15.8 242.7 13.8 244.2 12.4 '
@@ -299,41 +301,28 @@ def render_streak(t: Theme, data: dict) -> str:
             f"{cur}",
             t.text_primary,
             size=28,
-            weight=600,
-            font=FONT_MONO,
+            weight=700,
             anchor="middle",
             letter_spacing="-0.02em",
         )
     )
-    parts.append(text_el(cx, 114, "Current streak", t.accent_text, size=13, weight=600, anchor="middle"))
+    parts.append(text_el(cx, 114, "Current streak", t.accent, size=14, weight=600, anchor="middle"))
     since_lbl = f"Since {fmt_short_date(data['currentStart'])}" if data["currentStart"] else "Active"
-    parts.append(text_el(cx, 134, since_lbl, t.text_muted, size=11, anchor="middle"))
+    parts.append(text_el(cx, 134, since_lbl, t.text_muted, size=12, anchor="middle"))
 
-    # Divider 2
     parts.append(f'  <line x1="338" y1="24" x2="338" y2="136" stroke="{t.border}" />')
 
-    # Col 3: Longest streak
     c3x = 420
     parts.append(
-        text_el(
-            c3x,
-            66,
-            f"{data['longestStreak']}",
-            t.text_primary,
-            size=28,
-            weight=600,
-            font=FONT_MONO,
-            anchor="middle",
-        )
+        text_el(c3x, 66, f"{data['longestStreak']}", t.text_primary, size=28, weight=700, anchor="middle")
     )
-    parts.append(text_el(c3x, 114, "Longest streak", t.text_primary, size=13, weight=600, anchor="middle"))
+    parts.append(text_el(c3x, 114, "Longest streak", t.text_primary, size=14, weight=600, anchor="middle"))
     if data["longestEnd"] == data["endDate"]:
         long_range = f"{fmt_short_date(data['longestStart'])} to now"
     else:
         long_range = f"{fmt_month_year(data['longestStart'])} - {fmt_month_year(data['longestEnd'])}"
-    parts.append(text_el(c3x, 134, long_range, t.text_muted, size=11, anchor="middle"))
+    parts.append(text_el(c3x, 134, long_range, t.text_muted, size=12, anchor="middle"))
 
-    # Right Pace Column
     pace_rows = [
         (f"{data['daysToMilestone']}", f"days to go until {nxt}"),
         (f"{data['avgPerDay']}", "contributions a day, on average"),
@@ -341,10 +330,8 @@ def render_streak(t: Theme, data: dict) -> str:
     ]
     for i, (num, desc) in enumerate(pace_rows):
         ry = 48 + i * 34
-        parts.append(
-            text_el(548, ry, num, t.text_primary, size=16, weight=600, font=FONT_MONO, anchor="end")
-        )
-        parts.append(text_el(562, ry, desc, t.text_secondary, size=12, weight=400))
+        parts.append(text_el(542, ry, num, t.text_primary, size=16, weight=700, anchor="end"))
+        parts.append(text_el(556, ry, desc, t.text_secondary, size=13.5, weight=400))
 
     return svg_wrap(w, h, "\n".join(parts), "GitHub contributions, current streak, longest streak, and pace")
 
@@ -367,43 +354,26 @@ def catmull_rom_path(points: list[tuple[float, float]]) -> str:
 
 
 def render_activity_graph(t: Theme, data: dict) -> str:
-    """Render a smooth 52-week emerald area-line contribution graph (784x148)."""
-    w, h = FULL_W, 148
+    """Clean 52-week smooth area-line contribution graph (784x136)."""
+    w, h = FULL_W, 136
     weeks = data["weeks"]
     parts: list[str] = []
 
     peak_week_val = max((v for _, v in weeks), default=0)
-    parts.append(text_el(0, 14, "Contribution graph", t.text_primary, size=13, weight=600))
-    parts.append(
-        text_el(
-            w,
-            14,
-            f"Weekly output · peak {peak_week_val}/wk",
-            t.text_muted,
-            size=11,
-            font=FONT_MONO,
-            anchor="end",
-        )
-    )
-
-    chart_l = 32.0
+    chart_l = 6.0
     chart_r = float(w - 6)
-    chart_t = 34.0
-    chart_b = 114.0
+    chart_t = 14.0
+    chart_b = 104.0
     chart_w = chart_r - chart_l
     chart_h = chart_b - chart_t
 
     max_y = max(peak_week_val, 10)
     y_top = ((max_y + 9) // 10) * 10
-    y_mid = y_top // 2
 
-    for val, y in [(y_top, chart_t), (y_mid, chart_t + chart_h / 2), (0, chart_b)]:
-        dash = ' stroke-dasharray="3 4"' if val > 0 else ""
-        parts.append(
-            f'  <line x1="{chart_l}" y1="{y:.1f}" x2="{chart_r}" y2="{y:.1f}" '
-            f'stroke="{t.border}" stroke-width="1"{dash} />'
-        )
-        parts.append(text_el(24, y + 3.5, str(val), t.text_muted, size=10, font=FONT_MONO, anchor="end"))
+    parts.append(
+        f'  <line x1="{chart_l}" y1="{chart_b:.1f}" x2="{chart_r}" y2="{chart_b:.1f}" '
+        f'stroke="{t.border}" stroke-width="1" />'
+    )
 
     if len(weeks) >= 2:
         parts.append(
@@ -426,18 +396,10 @@ def render_activity_graph(t: Theme, data: dict) -> str:
         area_d = f"{line_d} L {pts[-1][0]:.1f} {chart_b:.1f} L {pts[0][0]:.1f} {chart_b:.1f} Z"
         parts.append(f'  <path d="{area_d}" fill="url(#areaFill)" />')
         parts.append(
-            f'  <path d="{line_d}" stroke="{t.accent}" stroke-width="2" '
+            f'  <path d="{line_d}" stroke="{t.accent}" stroke-width="2.2" '
             f'stroke-linecap="round" stroke-linejoin="round" fill="none" />'
         )
 
-        peak_idx = max(range(len(weeks)), key=lambda idx: weeks[idx][1])
-        pkx, pky = pts[peak_idx]
-        ring_fill = "#0d1117" if t.name == "dark" else "#ffffff"
-        parts.append(
-            f'  <circle cx="{pkx:.1f}" cy="{pky:.1f}" r="4.5" fill="{t.accent}" stroke="{ring_fill}" stroke-width="2" />'
-        )
-
-        # Quarter labels spaced cleanly with minimum pixel separation to avoid overlap
         last_month = ""
         last_label_x = -999.0
         for i, (wk_date, _) in enumerate(weeks):
@@ -446,42 +408,60 @@ def render_activity_graph(t: Theme, data: dict) -> str:
             if m_key != last_month and i < len(weeks) - 2:
                 if d_obj.month in (1, 4, 7, 10):
                     px = pts[i][0]
-                    if px - last_label_x >= 64.0:
+                    if px - last_label_x >= 68.0:
                         lbl = d_obj.strftime("%b %Y") if d_obj.month == 1 else d_obj.strftime("%b")
-                        parts.append(text_el(px, 134, lbl, t.text_muted, size=11, font=FONT_MONO))
+                        parts.append(text_el(px, 126, lbl, t.text_muted, size=12, weight=400))
                         last_label_x = px
                 last_month = m_key
 
-    return svg_wrap(w, h, "\n".join(parts), "52-week GitHub contribution area graph")
+    return svg_wrap(w, h, "\n".join(parts), "52-week GitHub contribution graph")
+
+
+def render_milestones(t: Theme, data: dict) -> str:
+    """Clean single-accent milestones column matching editorial typography (390x158)."""
+    w, h = COL_W, 158
+    parts = [text_el(0, 18, "Milestones", t.text_primary, size=15, weight=600)]
+
+    rows = [
+        (data["total"], next_step(data["total"], [1000, 2000, 2500, 3000, 5000]), "contributions since Sep 2024"),
+        (data["totalPrs"], next_step(data["totalPrs"], [50, 100, 150, 250]), "pull requests"),
+        (data["followers"], next_step(data["followers"], [200, 250, 500]), "followers"),
+        (data["totalStars"], next_step(data["totalStars"], [50, 100, 250]), "stars"),
+        (data["publicRepos"], next_step(data["publicRepos"], [50, 75, 100]), "public repositories"),
+    ]
+
+    bar_w = 372
+    for i, (val, nxt, lbl) in enumerate(rows):
+        ry = 44 + i * 26
+        val_str = f"{val:,}"
+        nxt_str = f"next {nxt:,}"
+        parts.append(text_el(0, ry, val_str, t.text_primary, size=13, weight=700))
+        num_w = round(len(val_str) * 7.6) + 5
+        parts.append(text_el(num_w, ry, lbl, t.text_secondary, size=13, weight=400))
+        parts.append(text_el(bar_w, ry, nxt_str, t.text_muted, size=12, weight=400, anchor="end"))
+
+        pct = min(1.0, val / nxt) if nxt else 1.0
+        parts.append(f'  <rect x="0" y="{ry + 5}" width="{bar_w}" height="2" rx="1" fill="{t.accent_track}" />')
+        parts.append(f'  <rect x="0" y="{ry + 5}" width="{max(6, round(bar_w * pct))}" height="2" rx="1" fill="{t.accent}" />')
+
+    return svg_wrap(w, h, "\n".join(parts), "GitHub milestones")
 
 
 def render_languages(t: Theme, data: dict) -> str:
-    w, h = FULL_W, 52
-    parts: list[str] = []
-    palette = [t.accent, t.cyan, t.amber, t.violet, t.text_muted]
-    langs = data["languages"]
-    total_pct = sum(l["pct"] for l in langs) or 100.0
+    """Clean single-accent language rows matching editorial typography (390x158)."""
+    w, h = COL_W, 158
+    parts = [text_el(0, 18, "Languages in public repositories", t.text_primary, size=15, weight=600)]
 
-    parts.append(f'  <rect x="0" y="6" width="{w}" height="8" rx="4" fill="{t.surface_subtle}" />')
-    cx = 0.0
-    for i, lang in enumerate(langs):
-        seg_w = max(6.0, (lang["pct"] / total_pct) * w)
-        if i == len(langs) - 1 or cx + seg_w > w:
-            seg_w = max(4.0, w - cx)
-        parts.append(
-            f'  <rect x="{cx:.1f}" y="6" width="{seg_w:.1f}" height="8" rx="2" fill="{palette[i % len(palette)]}" />'
-        )
-        cx += seg_w + 2.0
+    bar_w = 390
+    for i, lang in enumerate(data["languages"][:5]):
+        ry = 44 + i * 26
+        parts.append(text_el(0, ry, lang["name"], t.text_primary, size=13, weight=600))
+        parts.append(text_el(bar_w, ry, f"{lang['pct']:.0f}%", t.text_muted, size=12, weight=400, anchor="end"))
+        fill_w = max(6, round((lang["pct"] / 100.0) * bar_w))
+        parts.append(f'  <rect x="0" y="{ry + 5}" width="{bar_w}" height="2" rx="1" fill="{t.accent_track}" />')
+        parts.append(f'  <rect x="0" y="{ry + 5}" width="{fill_w}" height="2" rx="1" fill="{t.accent}" />')
 
-    lx = 0.0
-    for i, lang in enumerate(langs):
-        col = palette[i % len(palette)]
-        parts.append(f'  <circle cx="{lx + 4}" cy="35" r="3.5" fill="{col}" />')
-        label = f"{lang['name']}  {lang['pct']:.1f}%"
-        parts.append(text_el(lx + 14, 39, label, t.text_secondary, size=12, weight=500))
-        lx += 14 + round(len(label) * 6.8) + 22
-
-    return svg_wrap(w, h, "\n".join(parts), "Authored repository language breakdown")
+    return svg_wrap(w, h, "\n".join(parts), "Languages in public repositories")
 
 
 def main() -> None:
@@ -499,6 +479,7 @@ def main() -> None:
     for t in THEMES:
         (OUT_DIR / f"streak-{t.name}.svg").write_text(render_streak(t, data), encoding="utf-8")
         (OUT_DIR / f"activity-{t.name}.svg").write_text(render_activity_graph(t, data), encoding="utf-8")
+        (OUT_DIR / f"milestones-{t.name}.svg").write_text(render_milestones(t, data), encoding="utf-8")
         (OUT_DIR / f"languages-{t.name}.svg").write_text(render_languages(t, data), encoding="utf-8")
 
     print(

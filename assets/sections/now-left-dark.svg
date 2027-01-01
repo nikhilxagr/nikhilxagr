@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="88" viewBox="0 0 390 88" fill="none" role="img" aria-label="BCA (3rd Year) · BBDU Lucknow">
-  <text x="0" y="20" fill="#f0f6fc" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start">BCA (3rd Year) · BBDU Lucknow</text>
-  <text x="0" y="42" fill="#34d399" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start">Open for SWE Internships</text>
-  <text x="0" y="64" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Building MERN, TypeScript &amp; defensive security tools.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="108" viewBox="0 0 390 108" fill="none" role="img" aria-label="Full Stack &amp; Security Developer">
+  <text x="0" y="20" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="600" text-anchor="start">Full Stack &amp; Security Developer</text>
+  <text x="0" y="42" fill="#9da7b3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" text-anchor="start">Open for SWE &amp; Full-Stack Internships</text>
+  <text x="0" y="68" fill="#7d8590" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" text-anchor="start">Full-stack MERN &amp; Next.js delivery</text>
+  <text x="0" y="90" fill="#7d8590" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" text-anchor="start">OWASP Top 10 &amp; defensive security</text>
 </svg>

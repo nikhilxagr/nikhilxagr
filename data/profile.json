@@ -2,11 +2,11 @@
   "username": "nikhilxagr",
   "joinedYear": 2024,
   "name": "Nikhil Agrahari",
-  "role": "AI Full-Stack Developer & Security Researcher",
-  "location": "Lucknow, India",
-  "tagline": "3rd-year BCA student at BBDU Lucknow building type-safe MERN, real-time, and security-first web applications.",
-  "education": "BCA (3rd Year) · BBDU Lucknow",
-  "availability": "Open for SWE Internships",
+  "role": "Full Stack & Security Developer",
+  "tagline": "I build type-safe MERN, real-time, and security-first web applications that solve real problems.",
+  "educationTitle": "Bachelor of Computer Applications",
+  "educationPlace": "Babu Banarasi Das University, Lucknow",
+  "availability": "Open for SWE & Full-Stack Internships",
   "dsaSummary": "150+ LeetCode · 400+ GeeksforGeeks",
   "securitySummary": "TryHackMe Top 1% · OWASP Top 10",
   "excludedReposFromLangs": [
@@ -18,10 +18,10 @@
     { "id": "portfolio", "label": "Portfolio", "url": "https://nikhilxagr.vercel.app/" },
     { "id": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com/in/nikhilxagr" },
     { "id": "email", "label": "Email", "url": "mailto:nikhilagrahari530@gmail.com" },
-    { "id": "coffee", "label": "Buy me a coffee", "url": "https://buymeacoffee.com/nikhilxagr", "accent": true }
+    { "id": "coffee", "label": "Buy me a coffee", "url": "https://buymeacoffee.com/nikhilxagr", "coffee": true }
   ],
   "footerLinks": [
-    { "id": "coffee", "label": "Buy me a coffee", "url": "https://buymeacoffee.com/nikhilxagr", "accent": true },
+    { "id": "coffee", "label": "Buy me a coffee", "url": "https://buymeacoffee.com/nikhilxagr", "coffee": true },
     { "id": "portfolio", "label": "Portfolio", "url": "https://nikhilxagr.vercel.app/" },
     { "id": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com/in/nikhilxagr" },
     { "id": "leetcode", "label": "LeetCode", "url": "https://leetcode.com/u/nikhilxagr/" },
@@ -32,84 +32,94 @@
   "projects": [
     {
       "id": "vistagram",
-      "index": "01",
-      "category": "Social & real-time",
       "name": "Vistagram",
-      "description": "Full-stack social platform with Reels, iTunes-synced Stories, Socket.IO chat, and a native Android APK.",
-      "stack": "React 19 · Redux · Express 5 · MongoDB · Socket.IO",
+      "description": "Full-stack social platform with Reels, iTunes-synced Stories, Socket.IO messaging, and an Android APK.",
+      "stack": "React 19, Redux Toolkit, Express 5, MongoDB, Socket.IO",
       "repoUrl": "https://github.com/nikhilxagr/Vistagram",
       "liveUrl": "https://myvistagram.vercel.app/",
-      "liveLabel": "Open live site"
+      "liveLabel": "Open the live site"
     },
     {
       "id": "whatsapp",
-      "index": "02",
-      "category": "Messaging & OTP",
       "name": "WhatsApp Clone",
-      "description": "Real-time 1-on-1 chat featuring 24h status stories, typing indicators, read receipts, and dual OTP auth.",
-      "stack": "React 19 · Node.js · Express 5 · Socket.IO · Twilio",
+      "description": "Real-time 1-on-1 chat with 24h status stories, typing indicators, read receipts, and dual OTP auth.",
+      "stack": "React 19, Node.js, Express 5, Socket.IO, Twilio",
       "repoUrl": "https://github.com/nikhilxagr/whatsapp-fullstack-clone",
       "liveUrl": "https://whatsapp-webclone.vercel.app/",
-      "liveLabel": "Open live site"
+      "liveLabel": "Open the live site"
     },
     {
       "id": "uber",
-      "index": "03",
-      "category": "Ride-hailing API",
       "name": "Uber Clone",
-      "description": "MERN ride-platform backend with rider and driver registration, JWT authentication, and payload validation.",
-      "stack": "Node.js · Express · MongoDB · Mongoose · JWT",
+      "description": "MERN ride-platform backend featuring rider and driver registration, JWT auth, and request validation.",
+      "stack": "Node.js, Express, MongoDB, Mongoose, JWT",
       "repoUrl": "https://github.com/nikhilxagr/Uber-Clone-with-MERN",
       "liveUrl": "https://github.com/nikhilxagr/Uber-Clone-with-MERN#api-routes",
       "liveLabel": "View API routes"
     },
     {
       "id": "snapurl",
-      "index": "04",
-      "category": "Links & analytics",
       "name": "snapURL",
-      "description": "MERN URL shortener generating collision-safe NanoID slugs with fast redirects and a click analytics dashboard.",
-      "stack": "React · React Router · Node.js · Express · MongoDB",
+      "description": "MERN URL shortener generating collision-safe NanoID slugs with fast redirects and click analytics.",
+      "stack": "React, React Router, Node.js, Express, MongoDB",
       "repoUrl": "https://github.com/nikhilxagr/snapurl-URL-SHORTNER",
       "liveUrl": "https://snapurl-url-shortner.vercel.app/",
-      "liveLabel": "Open live site"
+      "liveLabel": "Open the live site"
     },
     {
       "id": "vaultguard",
-      "index": "05",
-      "category": "Credential security",
       "name": "VaultGuard",
-      "description": "Zero-plaintext password vault with Argon2 key derivation, AES-256-GCM encryption, and Chrome MV3 autofill.",
-      "stack": "React 19 · Express · MongoDB · Argon2 · AES-256-GCM",
+      "description": "Zero-plaintext password vault with Argon2 key derivation, AES-256-GCM encryption, and MV3 autofill.",
+      "stack": "React 19, Express, MongoDB, Argon2, AES-256-GCM",
       "repoUrl": "https://github.com/nikhilxagr/VaultGaurd-Credential-Manager",
       "liveUrl": "https://vault-gaurd-credential-manager.vercel.app/",
-      "liveLabel": "Open live site"
+      "liveLabel": "Open the live site"
     }
   ],
   "stackGroups": [
     {
       "id": "frontend",
       "title": "Frontend systems",
-      "subtitle": "Responsive, offline-capable web UIs.",
-      "items": ["React", "Next.js", "TypeScript", "Tailwind"]
+      "subtitle": "Responsive product interfaces with clear state.",
+      "items": [
+        { "name": "React", "icon": "react" },
+        { "name": "Next.js", "icon": "nextjs" },
+        { "name": "TypeScript", "icon": "ts" },
+        { "name": "Tailwind", "icon": "tailwind" }
+      ]
     },
     {
       "id": "backend",
-      "title": "Backend & real-time",
-      "subtitle": "Validated APIs, auth and live sockets.",
-      "items": ["Node.js", "Express", "MongoDB", "Socket.IO"]
+      "title": "Backend & APIs",
+      "subtitle": "Auth, business logic and reliable REST services.",
+      "items": [
+        { "name": "Node.js", "icon": "node" },
+        { "name": "Express", "icon": "express" },
+        { "name": "MongoDB", "icon": "mongo" },
+        { "name": "Socket.IO", "icon": "socket" }
+      ]
     },
     {
       "id": "security",
       "title": "Security & defense",
-      "subtitle": "App hardening, crypto and SOC labs.",
-      "items": ["OWASP Top 10", "AES-256", "Burp Suite", "Nmap"]
+      "subtitle": "Application hardening, cryptography and SOC labs.",
+      "items": [
+        { "name": "OWASP", "icon": "shield" },
+        { "name": "AES-256", "icon": "lock" },
+        { "name": "Burp Suite", "icon": "radar" },
+        { "name": "Kali Linux", "icon": "terminal" }
+      ]
     },
     {
       "id": "delivery",
-      "title": "AI, DSA & shipping",
-      "subtitle": "LLM workflows, 550+ DSA and CI/CD.",
-      "items": ["Python", "Gemini", "Docker", "Vercel"]
+      "title": "Languages & shipping",
+      "subtitle": "Problem solving, automation and production delivery.",
+      "items": [
+        { "name": "Python", "icon": "python" },
+        { "name": "Docker", "icon": "docker" },
+        { "name": "Vercel", "icon": "vercel" },
+        { "name": "Git", "icon": "git" }
+      ]
     }
   ]
 }

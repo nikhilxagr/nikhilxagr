@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="158" viewBox="0 0 390 158" fill="none" role="img" aria-label="GitHub milestones">
+  <text x="0" y="18" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start">Milestones</text>
+  <text x="0" y="44" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">2,048</text>
+  <text x="43" y="44" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">contributions since Sep 2024</text>
+  <text x="372" y="44" fill="#656d76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end">next 2,500</text>
+  <rect x="0" y="49" width="372" height="2" rx="1" fill="#e5e9ee" />
+  <rect x="0" y="49" width="305" height="2" rx="1" fill="#059669" />
+  <text x="0" y="70" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">32</text>
+  <text x="20" y="70" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">pull requests</text>
+  <text x="372" y="70" fill="#656d76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end">next 50</text>
+  <rect x="0" y="75" width="372" height="2" rx="1" fill="#e5e9ee" />
+  <rect x="0" y="75" width="238" height="2" rx="1" fill="#059669" />
+  <text x="0" y="96" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">141</text>
+  <text x="28" y="96" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">followers</text>
+  <text x="372" y="96" fill="#656d76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end">next 200</text>
+  <rect x="0" y="101" width="372" height="2" rx="1" fill="#e5e9ee" />
+  <rect x="0" y="101" width="262" height="2" rx="1" fill="#059669" />
+  <text x="0" y="122" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">47</text>
+  <text x="20" y="122" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">stars</text>
+  <text x="372" y="122" fill="#656d76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end">next 50</text>
+  <rect x="0" y="127" width="372" height="2" rx="1" fill="#e5e9ee" />
+  <rect x="0" y="127" width="350" height="2" rx="1" fill="#059669" />
+  <text x="0" y="148" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">40</text>
+  <text x="20" y="148" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">public repositories</text>
+  <text x="372" y="148" fill="#656d76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end">next 50</text>
+  <rect x="0" y="153" width="372" height="2" rx="1" fill="#e5e9ee" />
+  <rect x="0" y="153" width="298" height="2" rx="1" fill="#059669" />
+</svg>
