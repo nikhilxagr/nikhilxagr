@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="158" viewBox="0 0 390 158" fill="none" role="img" aria-label="Languages in public repositories">
   <text x="0" y="18" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start">Languages in public repositories</text>
   <text x="0" y="44" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">JavaScript</text>
@@ -21,26 +20,4 @@
   <text x="390" y="148" fill="#7d8590" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end">3%</text>
   <rect x="0" y="153" width="390" height="2" rx="1" fill="#21262d" />
   <rect x="0" y="153" width="11" height="2" rx="1" fill="#10b981" />
-=======
-<svg xmlns="http://www.w3.org/2000/svg" width="784" height="52" viewBox="0 0 784 52" fill="none" role="img" aria-label="Authored repository language breakdown">
-  <rect x="0" y="6" width="784" height="8" rx="4" fill="#1f2630" />
-  <rect x="0.0" y="6" width="365.6" height="8" rx="2" fill="#10b981" />
-  <rect x="367.6" y="6" width="322.5" height="8" rx="2" fill="#38bdf8" />
-  <rect x="692.1" y="6" width="48.7" height="8" rx="2" fill="#f59e0b" />
-  <rect x="742.9" y="6" width="23.6" height="8" rx="2" fill="#a78bfa" />
-  <rect x="768.4" y="6" width="15.6" height="8" rx="2" fill="#6e7781" />
-  <circle cx="4.0" cy="35" r="3.5" fill="#10b981" />
-  <text x="14.0" y="39" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">JavaScript  45.0%</text>
-  <circle cx="156.0" cy="35" r="3.5" fill="#38bdf8" />
-  <text x="166.0" y="39" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">TypeScript  39.7%</text>
-  <circle cx="308.0" cy="35" r="3.5" fill="#f59e0b" />
-  <text x="318.0" y="39" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">Python  6.0%</text>
-  <circle cx="426.0" cy="35" r="3.5" fill="#a78bfa" />
-  <text x="436.0" y="39" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">HTML  2.9%</text>
-  <circle cx="530.0" cy="35" r="3.5" fill="#6e7781" />
-  <text x="540.0" y="39" fill="#9da7b3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" text-anchor="start">CSS  2.9%</text>
-<<<<<<< Updated upstream
-=======
->>>>>>> 3bf98c1fe8f09a9b4e7041fe6046f2dada076bbb
->>>>>>> Stashed changes
 </svg>
