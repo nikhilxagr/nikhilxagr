@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="158" viewBox="0 0 390 158" fill="none" role="img" aria-label="GitHub milestones">
   <text x="0" y="18" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start">Milestones</text>
-  <text x="0" y="44" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">2,049</text>
+  <text x="0" y="44" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">2,058</text>
   <text x="43" y="44" fill="#9da7b3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">contributions since Sep 2024</text>
   <text x="372" y="44" fill="#7d8590" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end">next 2,500</text>
   <rect x="0" y="49" width="372" height="2" rx="1" fill="#21262d" />
-  <rect x="0" y="49" width="305" height="2" rx="1" fill="#10b981" />
+  <rect x="0" y="49" width="306" height="2" rx="1" fill="#10b981" />
   <text x="0" y="70" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start">32</text>
   <text x="20" y="70" fill="#9da7b3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">pull requests</text>
   <text x="372" y="70" fill="#7d8590" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end">next 50</text>
